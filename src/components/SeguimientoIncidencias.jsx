@@ -397,6 +397,12 @@ export default function SeguimientoIncidencias({ incidencias: propsIncidencias }
               <TextoExpandible texto={incidenciaDetalle.descripcion} lineas={3} />
             </div>
             <p><strong>Ubicación:</strong> {incidenciaDetalle.direccionTexto ?? 'No se sabe'}</p>
+            {incidenciaDetalle.latitud != null && incidenciaDetalle.longitud != null && (
+              <>
+                <p><strong>Latitud:</strong> {Number(incidenciaDetalle.latitud).toFixed(6)}</p>
+                <p><strong>Longitud:</strong> {Number(incidenciaDetalle.longitud).toFixed(6)}</p>
+              </>
+            )}
 
             {/* Todas las imágenes */}
             {incidenciaDetalle.urlsImagenes && incidenciaDetalle.urlsImagenes.length > 0 && (
