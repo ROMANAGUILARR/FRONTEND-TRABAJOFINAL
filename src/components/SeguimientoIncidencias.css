@@ -884,12 +884,24 @@
   min-height: calc(190px + 230px * var(--font-scale, 1));
 }
 
-/* Descripcion de alto fijo: siempre reserva 2 lineas y la fila de "Ver mas",
-   asi todas las tarjetas quedan al mismo nivel aunque la descripcion sea corta. */
+/* Descripcion de alto fijo: el cuadro de texto mide siempre 4 lineas, tenga la
+   descripcion una oracion o un parrafo. Con "Ver mas" el texto completo se lee
+   dentro del mismo cuadro con desplazamiento, asi ninguna tarjeta crece y todas
+   quedan a la misma altura. */
+.seguimiento__tarjetas {
+  align-items: stretch;
+}
+
 .incidencia-tarjeta__texto {
-  min-height: calc(4em + 8px);
+  min-height: calc(5.6em + 1.2em + 8px);
+}
+
+.incidencia-tarjeta__texto .texto-expandible__texto {
+  height: 5.6em;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .incidencia-tarjeta__texto .texto-expandible__texto--recortado {
-  height: 2.8em;
+  overflow: hidden;
 }

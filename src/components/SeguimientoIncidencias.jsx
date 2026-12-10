@@ -340,7 +340,7 @@ export default function SeguimientoIncidencias({ incidencias: propsIncidencias }
                   </div>
                   <p className="incidencia-tarjeta__fecha">Fecha: {formatearFecha(incidencia.fecha)}</p>
                   <TrazabilidadEstado estado={incidencia.estado} compacta />
-                  <TextoExpandible texto={incidencia.descripcion} lineas={2} className="incidencia-tarjeta__texto" />
+                  <TextoExpandible texto={incidencia.descripcion} lineas={4} className="incidencia-tarjeta__texto" />
                   <button
                     type="button"
                     className="incidencia-tarjeta__btn-detalle"
