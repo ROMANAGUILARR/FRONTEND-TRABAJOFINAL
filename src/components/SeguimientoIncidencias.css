@@ -883,3 +883,13 @@
   height: auto;
   min-height: calc(190px + 230px * var(--font-scale, 1));
 }
+
+/* Descripcion de alto fijo: siempre reserva 2 lineas y la fila de "Ver mas",
+   asi todas las tarjetas quedan al mismo nivel aunque la descripcion sea corta. */
+.incidencia-tarjeta__texto {
+  min-height: calc(4em + 8px);
+}
+
+.incidencia-tarjeta__texto .texto-expandible__texto--recortado {
+  height: 2.8em;
+}

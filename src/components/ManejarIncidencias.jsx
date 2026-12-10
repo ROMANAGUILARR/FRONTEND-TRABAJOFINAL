@@ -282,11 +282,11 @@ export default function ManejarIncidencias() {
                 <tr>
                   <th>#</th>
                   <th>Categoría</th>
-                  <th>Estado</th>
                   <th>Cuadrilla</th>
                   <th>Descripción</th>
                   <th>Reportado por</th>
                   <th>Ubicación</th>
+                  <th>Estado</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -295,11 +295,6 @@ export default function ManejarIncidencias() {
                   <tr key={incidencia.idIncidencia}>
                     <td>{(paginaActual - 1) * ITEMS_POR_PAGINA + index + 1}</td>
                     <td style={{ fontWeight: 500 }}>{categoriaDe(incidencia)}</td>
-                    <td>
-                      <span className={`admin-badge ${ESTADO_BADGE[incidencia.estado] || 'admin-badge--pending'}`}>
-                        {ESTADO_LABEL[incidencia.estado] || incidencia.estado}
-                      </span>
-                    </td>
                     <td>
                       {incidencia.cuadrillaNombre ? (
                         <span className="cuad-celda">
@@ -318,6 +313,11 @@ export default function ManejarIncidencias() {
                       {incidencia.direccionTexto
                         ? <TextoExpandible texto={incidencia.direccionTexto} lineas={2} />
                         : 'No se sabe'}
+                    </td>
+                    <td>
+                      <span className={`admin-badge ${ESTADO_BADGE[incidencia.estado] || 'admin-badge--pending'}`}>
+                        {ESTADO_LABEL[incidencia.estado] || incidencia.estado}
+                      </span>
                     </td>
                     <td>
                       {/* Cada acción ocupa siempre su columna, así los íconos quedan alineados en todas las filas */}
